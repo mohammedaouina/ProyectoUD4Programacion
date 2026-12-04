@@ -60,9 +60,9 @@ public class Instalacion {
         this.nombre = nombre;
     }
 
-    public static double setPrecioHora(double PRECIO_POR_HORA) {
-        if (PRECIO_POR_HORA >= 0) {
-            Instalacion.PRECIO_POR_HORA = PRECIO_POR_HORA;
+    public static double setPrecioHora(double nuevoPrecio) {
+        if (nuevoPrecio >= 0) {
+            Instalacion.PRECIO_POR_HORA = nuevoPrecio;
         } else {
             System.out.println("La cantidad debe ser superior a 0");
         }
