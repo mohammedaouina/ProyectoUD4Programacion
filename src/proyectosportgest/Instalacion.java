@@ -14,7 +14,7 @@ public class Instalacion {
     private static final double IVA = 1.21d;
     
     private static int numeroInstalaciones;
-    private static double PRECIO_POR_HORA = 20.00d;
+    private double precioPorHora = 20.00d;
     
     private String nombre;
     private boolean disponible;
@@ -32,8 +32,8 @@ public class Instalacion {
         return "Instalación:" + "\nNombre: " + nombre + "\nDisponible: " + disponible + "\nTipo: " + tipoInstalacion;
     }
 
-    public static double getPRECIO_POR_HORA() {
-        return PRECIO_POR_HORA;
+    public double getPRECIO_POR_HORA() {
+        return precioPorHora;
     }
 
     public String getNombre() {
@@ -60,13 +60,13 @@ public class Instalacion {
         this.nombre = nombre;
     }
 
-    public static double setPrecioHora(double nuevoPrecio) {
+    public double setPrecioHora(double nuevoPrecio) {
         if (nuevoPrecio >= 0) {
-            Instalacion.PRECIO_POR_HORA = nuevoPrecio;
+            this.precioPorHora = nuevoPrecio;
         } else {
             System.out.println("La cantidad debe ser superior a 0");
         }
-        return PRECIO_POR_HORA;
+        return precioPorHora;
     }
     
     public void cambiarDisponibilidad(boolean disponible) {
@@ -86,7 +86,7 @@ public class Instalacion {
     }
     
     public double calcularPrecio(int horas){
-        double precioFinal = horas * PRECIO_POR_HORA * IVA;
+        double precioFinal = horas * precioPorHora * IVA;
         return precioFinal;
     }
     
