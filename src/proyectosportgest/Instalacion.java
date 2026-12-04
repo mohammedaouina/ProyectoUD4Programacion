@@ -14,16 +14,24 @@ public class Instalacion {
     private static final double IVA = 1.21d;
     
     private static int numeroInstalaciones;
-    private double precioPorHora = 20.00d;
     
+    private double precioPorHora = 20.00d;
     private String nombre;
     private boolean disponible;
     private Tipo tipoInstalacion;
-
-    public Instalacion(String nombre, boolean disponible, Tipo tipoInstalacion) {
+    
+    public Instalacion(String nombre, boolean disponible, Tipo tipoInstalacion, double precioPorHora) {
         this.nombre = nombre;
-        this.disponible = disponible;
+        this.disponible = true;
         this.tipoInstalacion = tipoInstalacion;
+        this.precioPorHora = precioPorHora;
+        numeroInstalaciones++;
+    }
+    
+    public Instalacion(String nombre, Tipo tipoInstalacion, double precioPorHora) {
+        this.nombre = nombre;
+        this.tipoInstalacion = tipoInstalacion;
+        this.precioPorHora = precioPorHora;
         numeroInstalaciones++;
     }
     
