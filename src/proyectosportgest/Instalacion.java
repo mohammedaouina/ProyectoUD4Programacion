@@ -22,7 +22,7 @@ public class Instalacion {
     
     public Instalacion(String nombre, boolean disponible, Tipo tipoInstalacion, double precioPorHora) {
         this.nombre = nombre;
-        this.disponible = true;
+        this.disponible = disponible;
         this.tipoInstalacion = tipoInstalacion;
         this.precioPorHora = precioPorHora;
         numeroInstalaciones++;
@@ -30,8 +30,17 @@ public class Instalacion {
     
     public Instalacion(String nombre, Tipo tipoInstalacion, double precioPorHora) {
         this.nombre = nombre;
+        this.disponible = true;
         this.tipoInstalacion = tipoInstalacion;
         this.precioPorHora = precioPorHora;
+        numeroInstalaciones++;
+    }
+
+    public Instalacion(Instalacion original) {
+        this.nombre = original.nombre;
+        this.disponible = original.disponible;
+        this.tipoInstalacion = original.tipoInstalacion;
+        this.precioPorHora = original.precioPorHora;
         numeroInstalaciones++;
     }
     
