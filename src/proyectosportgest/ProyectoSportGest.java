@@ -15,22 +15,20 @@ public class ProyectoSportGest {
      */
     public static void main(String[] args) {
         System.out.println("------------------------");
-        Instalacion ins1 = new Instalacion("Alcazar", true, Tipo.FUTBOL);
+        Instalacion ins1 = new Instalacion("Alcazar", Tipo.FUTBOL, 19.99);
         System.out.println(ins1);
         System.out.println("------------------------");
-        Instalacion ins2 = new Instalacion("Criptana", true, Tipo.BASKET);
+        Instalacion ins2 = new Instalacion("Criptana", Tipo.BASKET, 14.99);
         System.out.println(ins2);
         System.out.println("------------------------");
-        Instalacion ins3 = new Instalacion("Tomelloso", true, Tipo.FUTSAL);
+        Instalacion ins3 = new Instalacion("Tomelloso", Tipo.FUTSAL, 19.99);
         System.out.println(ins3);
         System.out.println("------------------------");
         
         System.out.println(ins1.calcularPrecio(3));
         
-        System.out.println(Instalacion.setPrecioHora(19.99));
-        System.out.println(Instalacion.getPRECIO_POR_HORA());
-        
-        
+        Instalacion ins4 = new Instalacion(ins1);
+        System.out.println(ins4);
     }
     
 }
