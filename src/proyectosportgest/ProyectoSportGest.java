@@ -4,6 +4,9 @@
  */
 package proyectosportgest;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 /**
  *
  * @author usumaniana
@@ -29,6 +32,12 @@ public class ProyectoSportGest {
         
         Instalacion ins4 = new Instalacion(ins1);
         System.out.println(ins4);
+        
+        LocalDate fechaAhora = LocalDate.now();
+        LocalTime horaAhora = LocalTime.now();
+        Reserva res1 = new Reserva("1234", "Álvaro", ins1, fechaAhora, horaAhora, 5);
+        
+        System.out.println(res1);
     }
     
 }

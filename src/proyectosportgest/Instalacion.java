@@ -9,17 +9,16 @@ package proyectosportgest;
  * @author usumaniana
  */
 public class Instalacion {
-    
-    
+
     private static final double IVA = 1.21d;
-    
+
     private static int numeroInstalaciones;
-    
+
     private double precioPorHora = 20.00d;
     private String nombre;
     private boolean disponible;
     private Tipo tipoInstalacion;
-    
+
     public Instalacion(String nombre, boolean disponible, Tipo tipoInstalacion, double precioPorHora) {
         this.nombre = nombre;
         this.disponible = disponible;
@@ -27,7 +26,7 @@ public class Instalacion {
         this.precioPorHora = precioPorHora;
         numeroInstalaciones++;
     }
-    
+
     public Instalacion(String nombre, Tipo tipoInstalacion, double precioPorHora) {
         this.nombre = nombre;
         this.disponible = true;
@@ -43,7 +42,7 @@ public class Instalacion {
         this.precioPorHora = original.precioPorHora;
         numeroInstalaciones++;
     }
-    
+
     @Override
     public String toString() {
         return "Instalación:" + "\nNombre: " + nombre + "\nDisponible: " + disponible + "\nTipo: " + tipoInstalacion;
@@ -85,7 +84,7 @@ public class Instalacion {
         }
         return precioPorHora;
     }
-    
+
     public void cambiarDisponibilidad(boolean disponible) {
         this.disponible = disponible;
     }
@@ -97,17 +96,17 @@ public class Instalacion {
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
     }
-    
-    public void mostrarInformacion(){
-        System.out.println("Instalación:" + "\nNombre: " + nombre + "\nDisponible: " + disponible + "\nTipo: " + tipoInstalacion);
+
+    public String mostrarInformacion() {
+        return "Instalación:" 
+                + "\nNombre: " + nombre 
+                + "\nDisponible: " + disponible 
+                + "\nTipo: " + tipoInstalacion;
     }
-    
-    public double calcularPrecio(int horas){
+
+    public double calcularPrecio(int horas) {
         double precioFinal = horas * precioPorHora * IVA;
         return precioFinal;
     }
-    
-    
-    
-    
+
 }
