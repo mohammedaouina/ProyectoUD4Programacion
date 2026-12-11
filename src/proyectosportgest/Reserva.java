@@ -12,12 +12,9 @@ import java.time.LocalTime;
  * @author usumaniana
  */
 public class Reserva {
-    
-    private static final double IVA = 1.21d;
-    
+     
     private static int numeroReservas;
     
-    private double precioPorHora = 20.00d;
     private String codigo;
     private String nombreCliente;
     private Instalacion instalacion;
@@ -35,8 +32,20 @@ public class Reserva {
         numeroReservas++;
     }
 
+    @Override
+    public String toString() {
+        return "Reserva" 
+                + "Precio por hora: " + Instalacion.getPrecioPorHora()
+                + "\nCódigo: " + codigo
+                + "\nNombre cliente: " + nombreCliente
+                + "\nInstalacion: " + instalacion
+                + "\nFecha: " + fecha
+                + "\nHora inicio: " + horaInicio
+                + "\nDuración: " + duracion;
+    }
+    
     public double calcularPrecio(int horas){
-        double precioFinal = horas * precioPorHora * IVA;
+        double precioFinal = horas * Instalacion.getPrecioPorHora() * Instalacion.getIVA();
         return precioFinal;
     }
     

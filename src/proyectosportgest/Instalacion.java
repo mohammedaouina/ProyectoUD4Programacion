@@ -10,11 +10,11 @@ package proyectosportgest;
  */
 public class Instalacion {
 
-    private static final double IVA = 1.21d;
+    public static final double IVA = 1.21d;
 
     private static int numeroInstalaciones;
-
-    private double precioPorHora = 20.00d;
+    public static double precioPorHora = 20.00d;
+    
     private String nombre;
     private boolean disponible;
     private Tipo tipoInstalacion;
@@ -45,10 +45,10 @@ public class Instalacion {
 
     @Override
     public String toString() {
-        return "Instalación:" + "\nNombre: " + nombre + "\nDisponible: " + disponible + "\nTipo: " + tipoInstalacion;
+        return "Instalacion{" + "precioPorHora=" + precioPorHora + ", nombre=" + nombre + ", disponible=" + disponible + ", tipoInstalacion=" + tipoInstalacion + '}';
     }
 
-    public double getPRECIO_POR_HORA() {
+    public static double getPrecioPorHora() {
         return precioPorHora;
     }
 
@@ -98,7 +98,8 @@ public class Instalacion {
     }
 
     public String mostrarInformacion() {
-        return "Instalación:" 
+        return "Instalación:"
+                + "\nPrecio por hora: " + precioPorHora
                 + "\nNombre: " + nombre 
                 + "\nDisponible: " + disponible 
                 + "\nTipo: " + tipoInstalacion;
